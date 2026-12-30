@@ -27,7 +27,7 @@ credit_history = st.selectbox("Credit History", [1.0, 0.0])
 
 if st.button("Predict"):
     # Pehle saare columns 0 se fill karke exact training order banao
-    row = {col: 0.0 for col in columns}
+    row = {col: float(scaler.mean_[i]) for i, col in enumerate(columns)}
 
     for key, val in [
         ("Applicant_Income", applicant_income),
